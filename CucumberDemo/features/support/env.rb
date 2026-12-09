@@ -1,2 +1,4 @@
-# Load the application code before Cucumber runs the step definitions.
-require_relative "../../login"
+require 'rspec/expectations'
+World(RSpec::Matchers)
+
+require_relative '../../login'
