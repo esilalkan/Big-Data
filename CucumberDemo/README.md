@@ -1,6 +1,6 @@
 # CucumberDemo
 
-A beginner-friendly Ruby and Cucumber project that demonstrates behavior-driven testing for a simple login feature.
+This project follows the Cucumber login exercise. It demonstrates Behavior-Driven Development (BDD) by describing login behavior in plain language and connecting each step to Ruby code.
 
 ## Project structure
 
@@ -8,7 +8,6 @@ A beginner-friendly Ruby and Cucumber project that demonstrates behavior-driven 
 CucumberDemo/
 ├── login.rb
 ├── Gemfile
-├── README.md
 └── features/
     ├── login.feature
     ├── step_definitions/
@@ -17,26 +16,32 @@ CucumberDemo/
         └── env.rb
 ```
 
-## Requirements
+## Setup
 
-- Ruby
-- RubyGems
-- Bundler
+Install Ruby and RubyGems. From the CucumberDemo folder, run:
 
-## Install and run
+```bash
+gem install cucumber
+gem install rspec-expectations
+cucumber --init
+```
 
-From this directory, run:
+If the folders already exist, do not run `cucumber --init` again. Install dependencies with:
 
 ```bash
 bundle install
+```
+
+## Run the tests
+
+From inside the CucumberDemo folder:
+
+```bash
 bundle exec cucumber
 ```
 
-Cucumber runs the scenarios in `features/login.feature` and matches each step with code in `features/step_definitions/login_steps.rb`.
+The feature contains two scenarios: successful login with username `john` and password `secret`, and a failed login with an incorrect password. The step definitions call the `Login#authenticate` method and check its result.
 
-## Example test account
+## Expected result
 
-- Email: `student@example.com`
-- Password: `cucumber123`
-
-This is demonstration-only authentication logic. The example stores a fixed test credential in code and is not suitable for a real application.
+Both scenarios should pass: one successful login and one rejected login.
