@@ -1,19 +1,16 @@
-Feature: User login
-  As a registered user
-  I want to log in
-  So that I can access my account
+Feature: Login
+  As a user
+  I want to log in with my username and password
+  So that I can access the system
 
-  Scenario: Login with valid credentials
-    Given I am on the login page
-    When I enter "student@example.com" and "cucumber123"
-    Then I should be logged in
+  Scenario: Successful login
+    Given username is "john"
+    And password is "secret"
+    When I try to login
+    Then I should see "Welcome john"
 
-  Scenario: Login with an incorrect password
-    Given I am on the login page
-    When I enter "student@example.com" and "wrongpassword"
-    Then I should see a login error
-
-  Scenario: Login with an unknown email
-    Given I am on the login page
-    When I enter "unknown@example.com" and "cucumber123"
-    Then I should see a login error
+  Scenario: Wrong password
+    Given username is "john"
+    And password is "wrong"
+    When I try to login
+    Then I should see "Invalid credentials"
